@@ -1,0 +1,85 @@
+﻿@model IEnumerable<AprovacaoFichasTecnicasWeb.Models.LinhaAprovacaoWeb>
+
+@{
+    ViewData["Title"] = "Analisar Ficha Técnica";
+    var ficha = ViewBag.Ficha as AprovacaoFichasTecnicasWeb.Models.FichaTecnicaWeb;
+    int i = 0; // Contador para os inputs do formulário
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-outline-secondary">⬅ Voltar à Lista</a>
+</div>
+
+<form asp-action="GravarAnalise" method="post">
+    <input type="hidden" name="FichaId" value="@ficha.Id" />
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Detalhes do Artigo Principal</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4"><p><strong>Artigo:</strong> @ficha.ArtigoPrincipal</p></div>
+                <div class="col-md-4"><p><strong>Descrição:</strong> @ficha.DescricaoArtigo</p></div>
+                <div class="col-md-4"><p><strong>Alternativa:</strong> @ficha.Alternativa</p></div>
+            </div>
+            <hr />
+            <div class="form-group">
+                <label for="NotasGerais"><strong>Notas Gerais (Opcional):</strong></label>
+                <textarea id="NotasGerais" name="NotasGerais" class="form-control" rows="2">@ficha.NotasGerais</textarea>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="mb-3">Linhas de Produção</h4>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover bg-white shadow-sm">
+            <thead class="table-light">
+                <tr>
+                    <th>Operação</th>
+                    <th>Componente</th>
+                    <th>Descrição</th>
+                    <th class="text-end">Qtd</th>
+                    <th>Unid</th>
+                    <th class="text-center">Decisão</th>
+                    <th>Justificação (Obrigatório se rejeitado)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var linha in Model)
+                {
+                    <tr>
+                        <td class="align-middle">
+                            <input type="hidden" name="linhas[@i].LinhaId" value="@linha.Id" />
+                            @linha.Operacao
+                        </td>
+                        <td class="align-middle"><strong>@linha.Componente</strong></td>
+                        <td class="align-middle">@linha.DescricaoComponente</td>
+                        <td class="align-middle text-end">@linha.Quantidade</td>
+                        <td class="align-middle">@linha.Unidade</td>
+
+                        <td class="align-middle text-center">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="linhas[@i].Decisao" id="aprov_@linha.Id" value="1" required>
+                                <label class="form-check-label text-success" for="aprov_@linha.Id">✔</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="linhas[@i].Decisao" id="rej_@linha.Id" value="2" required>
+                                <label class="form-check-label text-danger" for="rej_@linha.Id">✖</label>
+                            </div>
+                        </td>
+                        <td class="align-middle">
+                            <input type="text" class="form-control form-control-sm" name="linhas[@i].Justificacao" placeholder="Motivo...">
+                        </td>
+                    </tr>
+                    i++; // Incrementa o contador
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4 text-end">
+        <button type="submit" class="btn btn-success btn-lg">Gravar Avaliação</button>
+    </div>
+</form>
