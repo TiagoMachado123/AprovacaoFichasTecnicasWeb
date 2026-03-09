@@ -1,0 +1,50 @@
+﻿@model IEnumerable<AprovacaoFichasTecnicasWeb.Models.FichaTecnicaWeb>
+
+@{
+    ViewData["Title"] = "Fichas Técnicas para Aprovação";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Fichas Técnicas a Aguardar Aprovação</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover border">
+            <thead class="table-dark">
+                <tr>
+                    <th>Artigo</th>
+                    <th>Descrição</th>
+                    <th>Alternativa</th>
+                    <th>Data de Importação</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var ficha in Model)
+                    {
+                        <tr>
+                            <td class="align-middle"><strong>@ficha.ArtigoPrincipal</strong></td>
+                            <td class="align-middle">@ficha.DescricaoArtigo</td>
+                            <td class="align-middle">@ficha.Alternativa</td>
+                            <td class="align-middle">@ficha.DataImportacao.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="text-center align-middle">
+                                <a asp-action="Analisar" asp-route-id="@ficha.Id" class="btn btn-primary btn-sm">
+                                    Analisar Ficha
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            <span class="text-muted">Não existem fichas técnicas a aguardar aprovação neste momento.</span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
