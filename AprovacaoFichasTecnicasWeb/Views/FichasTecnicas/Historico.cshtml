@@ -1,0 +1,71 @@
+﻿@model IEnumerable<AprovacaoFichasTecnicasWeb.Models.FichaTecnicaWeb>
+@{
+    ViewData["Title"] = "Histórico";
+    ViewData["Subtitle"] = "Registo de todas as fichas técnicas aprovadas";
+}
+
+<div class="card-modern">
+    <div class="card-modern-header">
+        <h2 class="card-modern-title">
+            <i class="bi bi-clock-history me-2" style="color:var(--green)"></i>
+            Fichas Aprovadas
+        </h2>
+        <span class="badge-status badge-approved">
+            <i class="bi bi-circle-fill"></i>
+            @(Model?.Count() ?? 0) ficha(s)
+        </span>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th>Código do Artigo</th>
+                    <th>Descrição</th>
+                    <th>Alternativa</th>
+                    <th>Importado em</th>
+                    <th>Estado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ficha in Model)
+                {
+                    <tr>
+                        <td><span class="code-chip">@ficha.ArtigoPrincipal</span></td>
+                        <td style="font-weight:500">@ficha.DescricaoArtigo</td>
+                        <td style="color:var(--muted)">@ficha.Alternativa</td>
+                        <td>
+                            <span class="text-muted-sm">
+                                <i class="bi bi-clock me-1"></i>
+                                @ficha.DataImportacao.ToString("dd/MM/yyyy")
+                                <span style="color:var(--muted)">@ficha.DataImportacao.ToString("HH:mm")</span>
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge-status badge-approved">
+                                <i class="bi bi-check-circle-fill"></i> Aprovada
+                            </span>
+                        </td>
+                        <td style="text-align:right; padding-right:20px;">
+                            <a asp-action="DetalheHistorico" asp-route-id="@ficha.Id" class="btn-modern btn-ghost">
+                                <i class="bi bi-eye"></i> Ver histórico
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="empty-icon" style="background:var(--blue-bg); color:var(--blue)">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div class="empty-title">Ainda sem histórico</div>
+            <div class="empty-desc">As fichas aprovadas vão aparecer aqui após a primeira aprovação.</div>
+        </div>
+    }
+</div>

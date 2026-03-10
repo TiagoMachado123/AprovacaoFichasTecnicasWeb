@@ -1,0 +1,81 @@
+﻿@model IEnumerable<AprovacaoFichasTecnicasWeb.Models.FichaTecnicaWeb>
+@{
+    ViewData["Title"] = "Reavaliação";
+    ViewData["Subtitle"] = "Fichas corrigidas a aguardar nova análise";
+}
+
+<div class="card-modern mb-3" style="background:var(--amber-bg); border-color:var(--amber-bd);">
+    <div style="padding:14px 20px; display:flex; align-items:center; gap:12px;">
+        <i class="bi bi-info-circle-fill" style="color:var(--amber); font-size:18px;"></i>
+        <div style="font-size:13px; color:var(--amber); font-weight:500;">
+            Estas fichas foram anteriormente <strong>rejeitadas</strong> e o técnico já realizou as correções no Primavera.
+            Analisa novamente cada ficha antes de aprovares.
+        </div>
+    </div>
+</div>
+
+<div class="card-modern">
+    <div class="card-modern-header">
+        <h2 class="card-modern-title">
+            <i class="bi bi-arrow-repeat me-2" style="color:var(--amber)"></i>
+            Fichas em Reavaliação
+        </h2>
+        <span class="badge-status badge-review">
+            <i class="bi bi-circle-fill"></i>
+            @(Model?.Count() ?? 0) para reavaliar
+        </span>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th>Código do Artigo</th>
+                    <th>Descrição</th>
+                    <th>Alternativa</th>
+                    <th>Importado em</th>
+                    <th>Estado</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ficha in Model)
+                {
+                    <tr>
+                        <td><span class="code-chip">@ficha.ArtigoPrincipal</span></td>
+                        <td style="font-weight:500">@ficha.DescricaoArtigo</td>
+                        <td style="color:var(--muted)">@ficha.Alternativa</td>
+                        <td>
+                            <span class="text-muted-sm">
+                                <i class="bi bi-clock me-1"></i>
+                                @ficha.DataImportacao.ToString("dd/MM/yyyy")
+                                <span style="color:var(--muted)">@ficha.DataImportacao.ToString("HH:mm")</span>
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge-status badge-review">
+                                <i class="bi bi-arrow-repeat"></i> Reavaliação
+                            </span>
+                        </td>
+                        <td style="text-align:right; padding-right:20px;">
+                            <a asp-action="AnalisarReavaliacao" asp-route-id="@ficha.Id" class="btn-modern btn-warning-m">
+                                <i class="bi bi-eye"></i> Reavaliar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <div class="empty-icon" style="background:var(--amber-bg); color:var(--amber)">
+                <i class="bi bi-arrow-repeat"></i>
+            </div>
+            <div class="empty-title">Nada para reavaliar</div>
+            <div class="empty-desc">Não existem fichas com correções pendentes de reavaliação.</div>
+        </div>
+    }
+</div>

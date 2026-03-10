@@ -3,35 +3,754 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Fichas Técnicas</title>
+    <title>@ViewData["Title"] — Fichas Técnicas</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
-        body {
-            background-color: #f4f6f9;
-            padding-top: 80px; /* Espaço para a navbar fixa */
+        :root {
+            --navy: #0f172a;
+            --navy-mid: #1e293b;
+            --slate: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --green: #16a34a;
+            --green-bg: #f0fdf4;
+            --green-bd: #bbf7d0;
+            --red: #dc2626;
+            --red-bg: #fef2f2;
+            --red-bd: #fecaca;
+            --amber: #d97706;
+            --amber-bg: #fffbeb;
+            --amber-bd: #fde68a;
+            --blue: #2563eb;
+            --blue-bg: #eff6ff;
+            --blue-bd: #bfdbfe;
+            --radius: 10px;
+            --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
         }
-        .main-card {
-            background: white;
-            padding: 30px;
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--navy);
+            font-size: 15px;
+            min-height: 100vh;
+        }
+
+        /* ── SIDEBAR ─────────────────────────────────────────── */
+        .sidebar {
+            width: 240px;
+            min-height: 100vh;
+            background: var(--navy);
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-brand {
+            padding: 24px 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+            .sidebar-brand .logo-mark {
+                width: 36px;
+                height: 36px;
+                background: var(--blue);
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 18px;
+                margin-bottom: 10px;
+            }
+
+            .sidebar-brand .app-name {
+                color: #fff;
+                font-size: 13px;
+                font-weight: 600;
+                letter-spacing: .3px;
+                line-height: 1.4;
+            }
+
+            .sidebar-brand .app-sub {
+                color: rgba(255,255,255,.4);
+                font-size: 11px;
+                font-weight: 400;
+            }
+
+        .sidebar-section {
+            padding: 20px 12px 8px;
+        }
+
+        .sidebar-section-label {
+            color: rgba(255,255,255,.3);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 0 8px;
+            margin-bottom: 6px;
+        }
+
+        .nav-link-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
             border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            color: rgba(255,255,255,.6);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all .15s ease;
+            margin-bottom: 2px;
+        }
+
+            .nav-link-item i {
+                font-size: 16px;
+            }
+
+            .nav-link-item:hover {
+                background: rgba(255,255,255,.07);
+                color: #fff;
+            }
+
+            .nav-link-item.active {
+                background: var(--blue);
+                color: #fff;
+            }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 16px 12px;
+            border-top: 1px solid rgba(255,255,255,.08);
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,.06);
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            background: var(--blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .user-name {
+            color: rgba(255,255,255,.8);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .user-role {
+            color: rgba(255,255,255,.35);
+            font-size: 11px;
+        }
+
+        /* ── MAIN CONTENT ────────────────────────────────────── */
+        .main-wrap {
+            margin-left: 240px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 2px 0 0;
+        }
+
+        .content-area {
+            padding: 28px 32px;
+            flex: 1;
+        }
+
+        /* ── CARDS ───────────────────────────────────────────── */
+        .card-modern {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-modern-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-modern-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        /* ── STATUS BADGES ───────────────────────────────────── */
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .2px;
+        }
+
+            .badge-status i {
+                font-size: 10px;
+            }
+
+        .badge-pending {
+            background: var(--blue-bg);
+            color: var(--blue);
+            border: 1px solid var(--blue-bd);
+        }
+
+        .badge-approved {
+            background: var(--green-bg);
+            color: var(--green);
+            border: 1px solid var(--green-bd);
+        }
+
+        .badge-rejected {
+            background: var(--red-bg);
+            color: var(--red);
+            border: 1px solid var(--red-bd);
+        }
+
+        .badge-review {
+            background: var(--amber-bg);
+            color: var(--amber);
+            border: 1px solid var(--amber-bd);
+        }
+
+        /* ── TABLES ──────────────────────────────────────────── */
+        .table-modern {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .table-modern thead tr {
+                border-bottom: 2px solid var(--border);
+            }
+
+            .table-modern thead th {
+                padding: 11px 16px;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: .8px;
+                text-transform: uppercase;
+                color: var(--muted);
+                white-space: nowrap;
+            }
+
+            .table-modern tbody tr {
+                border-bottom: 1px solid var(--border);
+                transition: background .1s;
+            }
+
+                .table-modern tbody tr:last-child {
+                    border-bottom: none;
+                }
+
+                .table-modern tbody tr:hover {
+                    background: var(--bg);
+                }
+
+            .table-modern td {
+                padding: 14px 16px;
+                font-size: 14px;
+                vertical-align: middle;
+            }
+
+        .code-chip {
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 3px 8px;
+            color: var(--slate);
+        }
+
+        /* ── BUTTONS ─────────────────────────────────────────── */
+        .btn-modern {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all .15s ease;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary-m {
+            background: var(--blue);
+            color: #fff;
+        }
+
+            .btn-primary-m:hover {
+                background: #1d4ed8;
+                color: #fff;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(37,99,235,.3);
+            }
+
+        .btn-success-m {
+            background: var(--green);
+            color: #fff;
+        }
+
+            .btn-success-m:hover {
+                background: #15803d;
+                color: #fff;
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(22,163,74,.3);
+            }
+
+        .btn-warning-m {
+            background: var(--amber);
+            color: #fff;
+        }
+
+            .btn-warning-m:hover {
+                background: #b45309;
+                color: #fff;
+                transform: translateY(-1px);
+            }
+
+        .btn-danger-m {
+            background: var(--red);
+            color: #fff;
+        }
+
+            .btn-danger-m:hover {
+                background: #b91c1c;
+                color: #fff;
+                transform: translateY(-1px);
+            }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--slate);
+            border: 1px solid var(--border);
+        }
+
+            .btn-ghost:hover {
+                background: var(--bg);
+                color: var(--navy);
+            }
+
+        .btn-lg-m {
+            padding: 11px 24px;
+            font-size: 15px;
+        }
+
+        /* ── TOAST NOTIFICATIONS ─────────────────────────────── */
+        .toast-container-custom {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 340px;
+        }
+
+        .toast-modern {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: var(--radius);
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid;
+            animation: slideIn .25s ease;
+        }
+
+        @@keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+
+        .toast-modern.toast-success {
+            border-color: var(--green);
+        }
+
+        .toast-modern.toast-error {
+            border-color: var(--red);
+        }
+
+        .toast-modern.toast-warning {
+            border-color: var(--amber);
+        }
+
+        .toast-modern.toast-info {
+            border-color: var(--blue);
+        }
+
+        .toast-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .toast-success .toast-icon {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .toast-error .toast-icon {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        .toast-warning .toast-icon {
+            background: var(--amber-bg);
+            color: var(--amber);
+        }
+
+        .toast-info .toast-icon {
+            background: var(--blue-bg);
+            color: var(--blue);
+        }
+
+        .toast-body {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+
+        .toast-msg {
+            font-size: 13px;
+            color: var(--slate);
+            line-height: 1.4;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+            font-size: 16px;
+            padding: 0;
+            line-height: 1;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+            .toast-close:hover {
+                color: var(--navy);
+            }
+
+        /* ── FORM ELEMENTS ───────────────────────────────────── */
+        .form-modern {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--navy);
+            background: var(--white);
+            transition: border-color .15s;
+            outline: none;
+        }
+
+            .form-modern:focus {
+                border-color: var(--blue);
+                box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+            }
+
+        /* ── EMPTY STATE ─────────────────────────────────────── */
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 16px;
+        }
+
+        .empty-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .empty-desc {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* ── APPROVAL ROW STATES ─────────────────────────────── */
+        .row-approved {
+            background: #f0fdf4 !important;
+        }
+
+        .row-rejected {
+            background: #fef2f2 !important;
+        }
+
+        .radio-approve, .radio-reject {
+            display: none;
+        }
+
+        .decision-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            background: var(--white);
+            color: var(--muted);
+            transition: all .15s;
+            user-select: none;
+        }
+
+        .radio-approve:checked + .decision-btn-approve,
+        .decision-btn-approve:has(+ .radio-approve:checked) {
+            border-color: var(--green);
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        label.decision-btn-approve:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        label.decision-btn-reject:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .decision-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        /* Selecção via JS */
+        .decision-btn.selected-approve {
+            border-color: var(--green);
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .decision-btn.selected-reject {
+            border-color: var(--red);
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        /* ── MISC ────────────────────────────────────────────── */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        .text-muted-sm {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .mono {
+            font-family: 'DM Mono', monospace;
         }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
-        <div class="container">
-            <a class="navbar-brand" href="/">⚙️ Aprovação de Fichas Técnicas</a>
-        </div>
-    </nav>
 
-    <div class="container main-card">
-        @RenderBody()
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo-mark">⚙</div>
+            <div class="app-name">Fichas Técnicas</div>
+            <div class="app-sub">Sistema de Aprovação</div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-label">Aprovação</div>
+            <a href="/FichasTecnicas/Index" class="nav-link-item @(ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">
+                <i class="bi bi-clipboard-check"></i> Pendentes
+            </a>
+            <a href="/FichasTecnicas/Reavaliacao" class="nav-link-item @(ViewContext.RouteData.Values["Action"]?.ToString() == "Reavaliacao" ? "active" : "")">
+                <i class="bi bi-arrow-repeat"></i> Reavaliação
+            </a>
+            <a href="/FichasTecnicas/Historico" class="nav-link-item @(ViewContext.RouteData.Values["Action"]?.ToString() == "Historico" ? "active" : "")">
+                <i class="bi bi-clock-history"></i> Histórico
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-label">Sistema</div>
+            <a href="/Dev" class="nav-link-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Dev" ? "active" : "")">
+                <i class="bi bi-tools"></i> Painel Dev
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-chip">
+                <div class="user-avatar">EA</div>
+                <div>
+                    <div class="user-name">Estagiario.Admin</div>
+                    <div class="user-role">Administrador</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-wrap">
+        <div class="topbar">
+            <div>
+                <h1 class="page-title">@ViewData["Title"]</h1>
+                @if (ViewData["Subtitle"] != null)
+                {
+                    <p class="page-subtitle">@ViewData["Subtitle"]</p>
+                }
+            </div>
+            <div class="text-muted-sm mono">
+                <i class="bi bi-calendar3 me-1"></i>
+                <span id="current-date"></span>
+            </div>
+        </div>
+
+        <div class="content-area">
+            @RenderBody()
+        </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container-custom" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data atual
+        document.getElementById('current-date').textContent =
+            new Date().toLocaleDateString('pt-PT', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        // Toast system
+        function showToast(type, title, message, duration = 5000) {
+            const icons = { success: 'bi-check-circle-fill', error: 'bi-x-circle-fill', warning: 'bi-exclamation-triangle-fill', info: 'bi-info-circle-fill' };
+            const labels = { success: 'Sucesso', error: 'Erro', warning: 'Atenção', info: 'Informação' };
+
+            const toast = document.createElement('div');
+            toast.className = `toast-modern toast-${type}`;
+            toast.innerHTML = `
+                <div class="toast-icon"><i class="bi ${icons[type]}"></i></div>
+                <div class="toast-body">
+                    <div class="toast-title">${title || labels[type]}</div>
+                    <div class="toast-msg">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()"><i class="bi bi-x"></i></button>
+            `;
+            document.getElementById('toastContainer').appendChild(toast);
+            if (duration > 0) setTimeout(() => toast.style.opacity === '0' || toast.remove(), duration);
+        }
+
+        // Disparar toasts vindos do TempData (injetados abaixo via Razor)
+        @if (TempData["Sucesso"] != null)
+        {
+                <text>showToast('success', 'Guardado!', '@Html.Raw(TempData["Sucesso"])');</text>
+        }
+        @if (TempData["Erro"] != null)
+        {
+                <text>showToast('error', 'Erro', '@Html.Raw(TempData["Erro"])');</text>
+        }
+        @if (TempData["Aviso"] != null)
+        {
+                <text>showToast('warning', 'Atenção', '@Html.Raw(TempData["Aviso"])');</text>
+        }
+    </script>
+
+    @RenderSection("Scripts", required: false)
 </body>
 </html>

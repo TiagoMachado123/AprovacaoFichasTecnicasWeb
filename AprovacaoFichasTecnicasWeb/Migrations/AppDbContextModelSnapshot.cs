@@ -86,6 +86,86 @@ namespace AprovacaoFichasTecnicasWeb.Migrations
                             Descricao = "Verniz Incolor",
                             EstadoPrimavera = 0,
                             UnidadeBase = "LT"
+                        },
+                        new
+                        {
+                            Artigo = "CADEIRA-001",
+                            CodBarras = "222000001",
+                            Descricao = "Cadeira de Escritório Ergonómica",
+                            EstadoPrimavera = 1,
+                            UnidadeBase = "UN"
+                        },
+                        new
+                        {
+                            Artigo = "TECIDO-AZ",
+                            CodBarras = "222000002",
+                            Descricao = "Tecido Azul Respirável",
+                            EstadoPrimavera = 0,
+                            UnidadeBase = "MT"
+                        },
+                        new
+                        {
+                            Artigo = "ESPUMA-50",
+                            CodBarras = "222000003",
+                            Descricao = "Espuma de Alta Densidade 50mm",
+                            EstadoPrimavera = 0,
+                            UnidadeBase = "UN"
+                        },
+                        new
+                        {
+                            Artigo = "ESTRUT-ALU",
+                            CodBarras = "222000004",
+                            Descricao = "Estrutura Alumínio Cromado",
+                            EstadoPrimavera = 0,
+                            UnidadeBase = "UN"
+                        },
+                        new
+                        {
+                            Artigo = "PARAF-5MM",
+                            CodBarras = "222000005",
+                            Descricao = "Parafuso 5mm",
+                            EstadoPrimavera = 0,
+                            UnidadeBase = "CX"
+                        },
+                        new
+                        {
+                            Artigo = "ARMARIO-002",
+                            CodBarras = "333000001",
+                            Descricao = "Armário de 3 Portas Branco",
+                            EstadoPrimavera = 1,
+                            UnidadeBase = "UN"
+                        },
+                        new
+                        {
+                            Artigo = "PAI-MDF18",
+                            CodBarras = "333000002",
+                            Descricao = "Painel MDF 18mm Branco",
+                            EstadoPrimavera = 0,
+                            UnidadeBase = "UN"
+                        },
+                        new
+                        {
+                            Artigo = "DOBRAD-IN",
+                            CodBarras = "333000003",
+                            Descricao = "Dobradiça Interna 35mm",
+                            EstadoPrimavera = 0,
+                            UnidadeBase = "CX"
+                        },
+                        new
+                        {
+                            Artigo = "CALHA-CORR",
+                            CodBarras = "333000004",
+                            Descricao = "Calha Corrediça 45cm",
+                            EstadoPrimavera = 0,
+                            UnidadeBase = "UN"
+                        },
+                        new
+                        {
+                            Artigo = "PUXADOR-C",
+                            CodBarras = "333000005",
+                            Descricao = "Puxador Cromado",
+                            EstadoPrimavera = 0,
+                            UnidadeBase = "UN"
                         });
                 });
 
@@ -187,6 +267,78 @@ namespace AprovacaoFichasTecnicasWeb.Migrations
                             Consumo = 0.2m,
                             ConsumoPor = 1.0m,
                             IDOperacao = new Guid("22222222-2222-2222-2222-222222222222")
+                        },
+                        new
+                        {
+                            IDComponente = new Guid("bbbb0001-0000-0000-0000-000000000001"),
+                            Artigo = "CADEIRA-001",
+                            Componente = "TECIDO-AZ",
+                            Consumo = 1.5m,
+                            ConsumoPor = 1.0m,
+                            IDOperacao = new Guid("aaaa0001-0000-0000-0000-000000000001")
+                        },
+                        new
+                        {
+                            IDComponente = new Guid("bbbb0001-0000-0000-0000-000000000002"),
+                            Artigo = "CADEIRA-001",
+                            Componente = "ESPUMA-50",
+                            Consumo = 1.0m,
+                            ConsumoPor = 1.0m,
+                            IDOperacao = new Guid("aaaa0001-0000-0000-0000-000000000001")
+                        },
+                        new
+                        {
+                            IDComponente = new Guid("bbbb0001-0000-0000-0000-000000000003"),
+                            Artigo = "CADEIRA-001",
+                            Componente = "ESTRUT-ALU",
+                            Consumo = 1.0m,
+                            ConsumoPor = 1.0m,
+                            IDOperacao = new Guid("aaaa0001-0000-0000-0000-000000000002")
+                        },
+                        new
+                        {
+                            IDComponente = new Guid("bbbb0001-0000-0000-0000-000000000004"),
+                            Artigo = "CADEIRA-001",
+                            Componente = "PARAF-5MM",
+                            Consumo = 0.3m,
+                            ConsumoPor = 1.0m,
+                            IDOperacao = new Guid("aaaa0001-0000-0000-0000-000000000002")
+                        },
+                        new
+                        {
+                            IDComponente = new Guid("dddd0001-0000-0000-0000-000000000001"),
+                            Artigo = "ARMARIO-002",
+                            Componente = "PAI-MDF18",
+                            Consumo = 6.0m,
+                            ConsumoPor = 1.0m,
+                            IDOperacao = new Guid("cccc0001-0000-0000-0000-000000000001")
+                        },
+                        new
+                        {
+                            IDComponente = new Guid("dddd0001-0000-0000-0000-000000000002"),
+                            Artigo = "ARMARIO-002",
+                            Componente = "DOBRAD-IN",
+                            Consumo = 0.6m,
+                            ConsumoPor = 1.0m,
+                            IDOperacao = new Guid("cccc0001-0000-0000-0000-000000000002")
+                        },
+                        new
+                        {
+                            IDComponente = new Guid("dddd0001-0000-0000-0000-000000000003"),
+                            Artigo = "ARMARIO-002",
+                            Componente = "CALHA-CORR",
+                            Consumo = 3.0m,
+                            ConsumoPor = 1.0m,
+                            IDOperacao = new Guid("cccc0001-0000-0000-0000-000000000002")
+                        },
+                        new
+                        {
+                            IDComponente = new Guid("dddd0001-0000-0000-0000-000000000004"),
+                            Artigo = "ARMARIO-002",
+                            Componente = "PUXADOR-C",
+                            Consumo = 3.0m,
+                            ConsumoPor = 1.0m,
+                            IDOperacao = new Guid("cccc0001-0000-0000-0000-000000000002")
                         });
                 });
 
@@ -243,6 +395,46 @@ namespace AprovacaoFichasTecnicasWeb.Migrations
                             Operacao = "OP02",
                             OperacaoProducao = "Montagem",
                             TempoOperacao = 0.5m
+                        },
+                        new
+                        {
+                            IDOperacao = new Guid("aaaa0001-0000-0000-0000-000000000001"),
+                            Alternativa = "Principal",
+                            Artigo = "CADEIRA-001",
+                            Descricao = "Cortar e coser tecido com espuma",
+                            Operacao = "OP01",
+                            OperacaoProducao = "Estofagem",
+                            TempoOperacao = 2.0m
+                        },
+                        new
+                        {
+                            IDOperacao = new Guid("aaaa0001-0000-0000-0000-000000000002"),
+                            Alternativa = "Principal",
+                            Artigo = "CADEIRA-001",
+                            Descricao = "Montar estrutura e fixar estofamento",
+                            Operacao = "OP02",
+                            OperacaoProducao = "Montagem",
+                            TempoOperacao = 1.0m
+                        },
+                        new
+                        {
+                            IDOperacao = new Guid("cccc0001-0000-0000-0000-000000000001"),
+                            Alternativa = "Principal",
+                            Artigo = "ARMARIO-002",
+                            Descricao = "Cortar painéis MDF em medida",
+                            Operacao = "OP01",
+                            OperacaoProducao = "Corte CNC",
+                            TempoOperacao = 1.5m
+                        },
+                        new
+                        {
+                            IDOperacao = new Guid("cccc0001-0000-0000-0000-000000000002"),
+                            Alternativa = "Principal",
+                            Artigo = "ARMARIO-002",
+                            Descricao = "Montar corpo, portas e acessórios",
+                            Operacao = "OP02",
+                            OperacaoProducao = "Assemblagem",
+                            TempoOperacao = 2.5m
                         });
                 });
 

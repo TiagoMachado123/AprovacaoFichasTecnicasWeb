@@ -1,0 +1,159 @@
+﻿@model AprovacaoFichasTecnicasWeb.Models.FichaTecnicaWeb
+@{
+    ViewData["Title"] = "Detalhe do Histórico";
+    ViewData["Subtitle"] = $"{Model.ArtigoPrincipal} — {Model.DescricaoArtigo}";
+    var grupos = Model.Linhas.GroupBy(l => l.Operacao).ToList();
+}
+
+<div class="d-flex align-items-center gap-3 mb-4">
+    <a href="/FichasTecnicas/Historico" class="btn-modern btn-ghost">
+        <i class="bi bi-arrow-left"></i> Voltar ao histórico
+    </a>
+    <span class="badge-status badge-approved">
+        <i class="bi bi-check-circle-fill"></i> Aprovada
+    </span>
+</div>
+
+<!-- CABEÇALHO -->
+<div class="card-modern mb-4">
+    <div class="card-modern-header">
+        <h2 class="card-modern-title"><i class="bi bi-box-seam me-2"></i>Dados do Artigo</h2>
+    </div>
+    <div style="padding:20px; display:grid; grid-template-columns: repeat(3,1fr); gap:20px;">
+        <div>
+            <div class="text-muted-sm mb-1">Código do Artigo</div>
+            <span class="code-chip" style="font-size:14px">@Model.ArtigoPrincipal</span>
+        </div>
+        <div>
+            <div class="text-muted-sm mb-1">Descrição</div>
+            <span style="font-weight:500; font-size:14px">@Model.DescricaoArtigo</span>
+        </div>
+        <div>
+            <div class="text-muted-sm mb-1">Alternativa</div>
+            <span style="font-size:14px">@Model.Alternativa</span>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(Model.NotasGerais))
+        {
+            <div style="grid-column: span 3;">
+                <div class="text-muted-sm mb-1"><i class="bi bi-chat-left-text me-1"></i>Notas Gerais</div>
+                <div style="font-size:14px; background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px 14px; color:var(--slate);">
+                    @Model.NotasGerais
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- LINHAS COM HISTÓRICO DE APROVAÇÃO -->
+@foreach (var grupo in grupos)
+{
+    <div class="card-modern mb-3">
+        <div class="card-modern-header" style="background:var(--bg)">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:32px; height:32px; background:var(--navy); border-radius:8px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px;">
+                    <i class="bi bi-gear-fill"></i>
+                </div>
+                <div>
+                    <div class="card-modern-title">@grupo.Key</div>
+                    <div class="text-muted-sm">@grupo.Count() componente(s)</div>
+                </div>
+            </div>
+        </div>
+
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th>Componente</th>
+                    <th>Descrição</th>
+                    <th style="text-align:right">Qtd</th>
+                    <th>Unidade</th>
+                    <th>Decisão Final</th>
+                    <th>Aprovado por</th>
+                    <th>Data / Hora</th>
+                    <th>Justificação</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var linha in grupo)
+                {
+                    string badgeClass = linha.EstadoAprovacao switch
+                    {
+                        1 => "badge-approved",
+                        2 => "badge-rejected",
+                        3 => "badge-review",
+                        _ => "badge-pending"
+                    };
+                    string badgeLabel = linha.EstadoAprovacao switch
+                    {
+                        1 => "Aprovado",
+                        2 => "Rejeitado",
+                        3 => "Reavaliação",
+                        _ => "Aguarda"
+                    };
+                    string badgeIcon = linha.EstadoAprovacao switch
+                    {
+                        1 => "bi-check-circle-fill",
+                        2 => "bi-x-circle-fill",
+                        3 => "bi-arrow-repeat",
+                        _ => "bi-hourglass-split"
+                    };
+
+                    <tr class="@(linha.EstadoAprovacao == 1 ? "row-approved" : linha.EstadoAprovacao == 2 ? "row-rejected" : "")">
+                        <td><span class="code-chip">@linha.Componente</span></td>
+                        <td style="font-weight:500">@linha.DescricaoComponente</td>
+                        <td style="text-align:right; font-family:'DM Mono',monospace; font-size:13px;">@linha.Quantidade</td>
+                        <td style="color:var(--muted); font-size:13px;">@linha.Unidade</td>
+                        <td>
+                            <span class="badge-status @badgeClass">
+                                <i class="bi @badgeIcon"></i> @badgeLabel
+                            </span>
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(linha.UtilizadorAprovacao))
+                            {
+                                <div style="display:flex; align-items:center; gap:6px;">
+                                    <div style="width:24px; height:24px; background:var(--navy); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:10px; font-weight:700; flex-shrink:0;">
+                                        @linha.UtilizadorAprovacao.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <span style="font-size:13px;">@linha.UtilizadorAprovacao</span>
+                                </div>
+                            }
+                            else
+                            {
+
+                                <span style="color:var(--muted); font-size:13px;">—</span>
+                            }
+                        </td>
+                        <td>
+                            @if (linha.DataHoraAprovacao.HasValue)
+                            {
+                                <span class="text-muted-sm mono">
+                                    @linha.DataHoraAprovacao.Value.ToString("dd/MM/yyyy")<br />
+                                    <span style="color:var(--muted)">@linha.DataHoraAprovacao.Value.ToString("HH:mm:ss")</span>
+                                </span>
+                            }
+                            else
+                            {
+
+                                <span style="color:var(--muted); font-size:13px;">—</span>
+                            }
+                        </td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(linha.JustificacaoRejeicao))
+                            {
+                                <div style="font-size:13px; background:var(--red-bg); border:1px solid var(--red-bd); border-radius:6px; padding:5px 10px; color:#991b1b; max-width:220px;">
+                                    @linha.JustificacaoRejeicao
+                                </div>
+                            }
+                            else
+                            {
+
+                                <span style="color:var(--muted); font-size:13px;">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

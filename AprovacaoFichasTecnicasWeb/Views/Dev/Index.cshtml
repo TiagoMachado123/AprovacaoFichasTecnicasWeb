@@ -1,0 +1,187 @@
+﻿@{
+    ViewData["Title"] = "Painel de Testes";
+    ViewData["Subtitle"] = "Ferramentas de desenvolvimento — não usar em produção";
+    var artigos = ViewBag.Artigos as IEnumerable<AprovacaoFichasTecnicasWeb.Models.ArtigoPrimavera>;
+    var fichas = ViewBag.Fichas as IEnumerable<AprovacaoFichasTecnicasWeb.Models.FichaTecnicaWeb>;
+
+    var artigosPrincipais = new[] { "MESA-001", "CADEIRA-001", "ARMARIO-002" };
+    var artigosFiltrados = artigos?.Where(a => artigosPrincipais.Contains(a.Artigo)).ToList();
+}
+
+<!-- AVISO -->
+<div class="card-modern mb-4" style="background:#fef2f2; border-color:#fecaca;">
+    <div style="padding:14px 20px; display:flex; align-items:center; gap:12px;">
+        <i class="bi bi-exclamation-triangle-fill" style="color:var(--red); font-size:20px; flex-shrink:0;"></i>
+        <div>
+            <div style="font-size:14px; font-weight:700; color:var(--red);">Ambiente de Desenvolvimento</div>
+            <div style="font-size:13px; color:#991b1b;">
+                Esta página permite manipular diretamente os estados da base de dados para fins de teste.
+                <strong>Não deve existir em produção.</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+
+    <!-- RESET TOTAL -->
+    <div class="card-modern">
+        <div class="card-modern-header" style="border-bottom-color:#fecaca;">
+            <h2 class="card-modern-title" style="color:var(--red);">
+                <i class="bi bi-trash3-fill me-2"></i>Reset Total
+            </h2>
+        </div>
+        <div style="padding:20px;">
+            <p style="font-size:13px; color:var(--slate); margin-bottom:16px;">
+                Apaga <strong>todas</strong> as fichas e linhas da base de dados Web e repõe os 3 artigos principais
+                para <code>EstadoPrimavera = 1</code>. Permite recomeçar os testes do zero.
+            </p>
+            <form asp-controller="Dev" asp-action="ResetTotal" method="post">
+                <button type="button" class="btn-modern btn-danger-m"
+                        onclick="confirmarReset()">
+                    <i class="bi bi-arrow-counterclockwise"></i> Fazer Reset Total
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ESTADOS ATUAIS WEB -->
+    <div class="card-modern">
+        <div class="card-modern-header">
+            <h2 class="card-modern-title">
+                <i class="bi bi-database me-2"></i>Estado atual — Fichas Web
+            </h2>
+        </div>
+        @if (fichas != null && fichas.Any())
+        {
+            <table class="table-modern">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Artigo</th>
+                        <th>Estado Web</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in fichas)
+                    {
+                        string badgeClass = f.EstadoWeb switch
+                        {
+                            0 => "badge-pending",
+                            1 => "badge-approved",
+                            2 => "badge-rejected",
+                            3 => "badge-review",
+                            _ => "badge-pending"
+                        };
+                        string label = f.EstadoWeb switch
+                        {
+                            0 => "Aguarda aprovação",
+                            1 => "Aprovada",
+                            2 => "Rejeitada",
+                            3 => "Reavaliação",
+                            _ => "Desconhecido"
+                        };
+                        <tr>
+                            <td><span class="code-chip">@f.Id</span></td>
+                            <td style="font-weight:500">@f.ArtigoPrincipal</td>
+                            <td>
+                                <span class="badge-status @badgeClass">@f.EstadoWeb — @label</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="empty-state" style="padding:30px;">
+                <div class="text-muted-sm">Nenhuma ficha na base de dados Web ainda.</div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- ESTADO PRIMAVERA -->
+<div class="card-modern mt-4">
+    <div class="card-modern-header">
+        <h2 class="card-modern-title">
+            <i class="bi bi-server me-2"></i>Estado atual — Primavera (Artigos Principais)
+        </h2>
+    </div>
+    <table class="table-modern">
+        <thead>
+            <tr>
+                <th>Artigo</th>
+                <th>Descrição</th>
+                <th>Estado Primavera</th>
+                <th>Simular Ação</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (artigosFiltrados != null)
+            {
+                @foreach (var a in artigosFiltrados)
+                {
+                    string badgeClass = a.EstadoPrimavera switch
+                    {
+                        0 => "badge-pending",
+                        1 => "badge-pending",
+                        2 => "badge-review",
+                        3 => "badge-rejected",
+                        4 => "badge-approved",
+                        _ => "badge-pending"
+                    };
+                    string label = a.EstadoPrimavera switch
+                    {
+                        0 => "Criação",
+                        1 => "Pendente de aprovação",
+                        2 => "Corrigido (em análise)",
+                        3 => "Rejeitado",
+                        4 => "Aprovado",
+                        _ => "Desconhecido"
+                    };
+                    <tr>
+                        <td><span class="code-chip">@a.Artigo</span></td>
+                        <td style="font-weight:500">@a.Descricao</td>
+                        <td>
+                            <span class="badge-status @badgeClass">
+                                @a.EstadoPrimavera — @label
+                            </span>
+                        </td>
+                        <td>
+                            @if (a.EstadoPrimavera == 3)
+                            {
+                                <form asp-controller="Dev" asp-action="ReporParaReavaliacao" method="post" style="display:inline">
+                                    <input type="hidden" name="artigo" value="@a.Artigo" />
+                                    <button type="submit" class="btn-modern btn-warning-m" style="padding:6px 12px; font-size:12px;">
+                                        <i class="bi bi-wrench"></i> Simular correção técnica
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span style="color:var(--muted); font-size:13px;">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top:20px;">
+    <a href="/FichasTecnicas/Index" class="btn-modern btn-ghost">
+        <i class="bi bi-arrow-left"></i> Voltar ao site
+    </a>
+</div>
+
+@section Scripts {
+    <script>
+        function confirmarReset() {
+            if (confirm('⚠️ Tens a certeza?\n\nEsta ação apaga TODAS as fichas e linhas da base de dados Web. Esta operação não pode ser desfeita.')) {
+                document.querySelector('form[action*="ResetTotal"]').submit();
+            }
+        }
+    </script>
+}
