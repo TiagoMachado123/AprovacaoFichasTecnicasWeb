@@ -41,7 +41,7 @@ namespace AprovacaoFichasTecnicasWeb.Services
                 _context.FichasTecnicasWeb.Add(novaFichaWeb);
                 await _context.SaveChangesAsync();
 
-                var linhasPrimavera = await (
+                var linhasPrimavera = await ( 
                     from op in _context.GprArtigoOperacoes
                     join comp in _context.GprArtigoComponentes
                         on new { op.Artigo, op.IDOperacao } equals new { comp.Artigo, comp.IDOperacao }
@@ -109,7 +109,7 @@ public async Task SincronizarReavaliacaoAsync()
                 DescricaoComponente = artComp.Descricao,
                 Quantidade = (double)comp.Consumo,
                 Unidade = artComp.UnidadeBase,
-                EstadoAprovacao = 0,         // Volta a "Aguarda"
+                EstadoAprovacao = 0,
                 JustificacaoRejeicao = string.Empty,
                 UtilizadorAprovacao = string.Empty
             }).ToListAsync();
